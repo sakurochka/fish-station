@@ -1,0 +1,21 @@
+ent-FishMicrophoneConsole = консоль станционного микрофона
+    .desc = Консоль передаёт голос через громкоговорители выбранной станции.
+    .suffix = Fish
+ent-FishMicrophoneConsoleCircuitboard = плата консоли микрофона
+    .desc = Компьютерная плата для консоли станционного микрофона.
+    .suffix = Fish
+
+fish-microphone-console-title = Станционный микрофон
+fish-microphone-console-station-label = Станция:
+fish-microphone-console-ready = Готово к передаче через станцию «{$station}» (громкоговорителей: {$speakerCount}).
+fish-microphone-console-no-speaker = Нет доступных станций с работающими громкоговорителями.
+fish-microphone-console-instructions = Выберите станцию и начните говорить. Передача продолжится, пока вы её не остановите.
+fish-microphone-console-start = Начать передачу
+fish-microphone-console-stop = Остановить передачу
+fish-microphone-console-stopped = Передача остановлена.
+fish-microphone-console-broadcasting = Передача через станцию «{$station}» (громкоговорителей: {$speakerCount}).
+fish-microphone-console-busy = Консоль микрофона уже используется.
+fish-microphone-console-access-denied = Недостаточно прав для использования консоли микрофона.
+fish-microphone-console-speaker-unavailable = Громкоговорители станции недоступны.
+fish-microphone-console-capture-unavailable = Не удалось открыть устройство микрофона.
+fish-microphone-console-capture-error = Захват микрофона завершился с ошибкой.

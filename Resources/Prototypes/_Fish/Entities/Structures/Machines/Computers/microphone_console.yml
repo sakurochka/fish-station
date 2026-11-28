@@ -1,0 +1,19 @@
+- type: entity
+  id: FishMicrophoneConsole
+  parent: BaseComputerAiAccess
+  suffix: Fish
+  name: station microphone console
+  description: A console that routes a live microphone feed through a station's announcement speakers.
+  components:
+  - type: Computer
+    board: FishMicrophoneConsoleCircuitboard
+  - type: FishMicrophoneConsole
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.FishMicrophoneConsoleUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.FishMicrophoneConsoleUiKey.Key:
+        type: FishMicrophoneConsoleBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface

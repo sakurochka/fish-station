@@ -1,4 +1,5 @@
 using Content.Server._Fish.Achievements;
+using Content.Server._Fish.Audio; // Fish-edit - однократная регистрация сообщений микрофона
 using Content.Server._Sunrise;
 using Content.Server._Sunrise.Contributors;
 using Content.Server._Sunrise.Entry;
@@ -43,6 +44,7 @@ using Robust.Server;
 using Robust.Server.ServerStatus;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
+using Robust.Shared.Network; // Fish-edit - однократная регистрация сообщений микрофона
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using Robust.Shared.Timing;
@@ -100,6 +102,7 @@ namespace Content.Server.Entry
         [Dependency] private PlayerCacheManager _playerCacheManager = default!; // Sunrise-Edit
         [Dependency] private TTSManager _ttsManager = default!; // Sunrise-Edit
         [Dependency] private NetTexturesManager _netTexturesManager = default!; // Sunrise-Edit
+        [Dependency] private INetManager _netManager = default!; // Fish-edit - однократная регистрация сообщений микрофона
         [Dependency] private DiscordWebhook _discord = default!; // Sunrise-Edit
         [Dependency] private MapperSyncManager _mapperSyncManager = default!; // Sunrise-Edit
         [Dependency] private AccountCreationManager _accountCreation = default!; // Sunrise-Edit
@@ -168,6 +171,7 @@ namespace Content.Server.Entry
             _ttsManager.Initialize();
             _accountCreation.Initialize();
             _netTexturesManager.Initialize();
+            FishMicrophoneSystem.RegisterNetworkMessages(_netManager); // Fish-edit - регистрируем сообщения один раз при запуске сервера
             IoCManager.Instance!.TryResolveType(out _trustedProxyService);
             _trustedProxyService?.Initialize();
             IoCManager.Instance!.TryResolveType(out _ipBlockingSystem);

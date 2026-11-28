@@ -1,0 +1,11 @@
+- type: entity
+  id: FishMicrophoneConsoleCircuitboard
+  parent: BaseComputerCircuitboard
+  suffix: Fish
+  name: microphone console board
+  description: A computer printed circuit board for a station microphone console.
+  components:
+  - type: Sprite
+    state: cpu_command
+  - type: ComputerBoard
+    prototype: FishMicrophoneConsole

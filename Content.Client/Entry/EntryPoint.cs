@@ -1,3 +1,4 @@
+using Content.Client._Fish.Audio; // Fish-edit - однократная регистрация сообщений микрофона
 using Content.Client._RMC14.Explosion;
 using Content.Client._RMC14.Xenonids.Screech;
 using Content.Client._Sunrise;
@@ -48,6 +49,7 @@ using Robust.Client.UserInterface;
 using Robust.Shared;
 using Robust.Shared.Configuration;
 using Robust.Shared.ContentPack;
+using Robust.Shared.Network; // Fish-edit - однократная регистрация сообщений микрофона
 using Robust.Shared.Prototypes;
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
@@ -94,6 +96,7 @@ namespace Content.Client.Entry
         [Dependency] private  ContributorsManager _contributorsManager = default!; // Sunrise-Edit
         [Dependency] private PlayerCacheManager _playerCacheManager = default!; // Sunrise-Edit
         [Dependency] private NetTexturesManager _netTexturesManager = default!; // Sunrise-Edit
+        [Dependency] private IClientNetManager _netManager = default!; // Fish-edit - регистрация сообщений микрофона до подключения
 
         public override void PreInit()
         {
@@ -167,6 +170,7 @@ namespace Content.Client.Entry
             _contributorsManager.Initialize(); // Sunrise-Edit
             _playerCacheManager.Initialize(); // Sunrise-Edit
             _netTexturesManager.Initialize(); // Sunrise-Edit
+            FishMicrophoneClientSystem.RegisterNetworkMessages(_netManager); // Fish-edit - не дублируем регистрацию после переподключения
 
             // Sunrise-Sponsors-Start
             SunriseClientEntry.Init();

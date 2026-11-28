@@ -1,0 +1,21 @@
+ent-FishMicrophoneConsole = station microphone console
+    .desc = A console that routes a live microphone feed through a station's announcement speakers.
+    .suffix = Fish
+ent-FishMicrophoneConsoleCircuitboard = microphone console board
+    .desc = A computer printed circuit board for a station microphone console.
+    .suffix = Fish
+
+fish-microphone-console-title = Station microphone
+fish-microphone-console-station-label = Station:
+fish-microphone-console-ready = Ready to broadcast through {$station} ({$speakerCount} speakers).
+fish-microphone-console-no-speaker = No station with a working announcement speaker is available.
+fish-microphone-console-instructions = Select a station and start speaking. Broadcasting continues until you stop it.
+fish-microphone-console-start = Start broadcast
+fish-microphone-console-stop = Stop broadcast
+fish-microphone-console-stopped = Broadcast stopped.
+fish-microphone-console-broadcasting = Broadcasting through {$station} ({$speakerCount} speakers).
+fish-microphone-console-busy = The microphone console is already in use.
+fish-microphone-console-access-denied = You do not have permission to use the microphone console.
+fish-microphone-console-speaker-unavailable = The station's announcement speakers are unavailable.
+fish-microphone-console-capture-unavailable = Could not open a microphone input device.
+fish-microphone-console-capture-error = Microphone capture failed.
